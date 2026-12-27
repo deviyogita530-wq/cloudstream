@@ -29,6 +29,10 @@
     <string name="duration_format" formatted="true">%d min</string>
     <string name="app_name">KStream</string>
     <string name="play_with_app_name">Play with KStream</string>
+    <string name="category_movies">Movies</string>
+    <string name="category_tv_series">TV Series</string>
+    <string name="category_anime">Anime</string>
+    <string name="category_my_list">My List</string>
     <string name="title_home">Home</string>
     <string name="title_search">Search</string>
     <string name="title_downloads">Downloads</string>

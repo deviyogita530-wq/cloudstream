@@ -413,6 +413,12 @@ class HomeParentItemAdapterPreview(
             (binding as? FragmentHomeHeadBinding)?.apply {
                 //homePreviewImage.setImage(item.posterUrl, item.posterHeaders)
 
+                homePreviewChangeApi.setOnClickListener { view ->
+                    view.context.selectHomepage(viewModel.repo?.name) { api ->
+                        viewModel.loadAndCancel(api, forceReload = true, fromUI = true)
+                    }
+                }
+
                 homePreviewPlay.setOnClickListener { view ->
                     viewModel.click(
                         LoadClickCallback(

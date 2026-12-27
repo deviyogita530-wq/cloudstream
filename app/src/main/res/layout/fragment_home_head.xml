@@ -5,7 +5,7 @@
     android:id="@+id/home_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/primaryBlackBackground"
+    android:background="#000000"
     android:orientation="vertical">
 
     <View
@@ -16,7 +16,11 @@
     <FrameLayout
         android:id="@+id/home_preview_viewpager_text"
         android:layout_width="match_parent"
-        android:layout_height="500dp">
+        android:layout_height="500dp"
+        android:layout_marginHorizontal="8dp"
+        android:clipChildren="true"
+        android:clipToOutline="true"
+        android:background="@drawable/netflix_hero_background">
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/home_preview_viewpager"
@@ -31,10 +35,23 @@
         <LinearLayout
             android:id="@+id/home_padding"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="56dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="0dp">
+            android:paddingHorizontal="12dp"
+            android:background="#33000000">
+
+            <TextView
+                android:id="@+id/kstream_brand_mark"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="KStream"
+                android:textColor="#E50914"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:includeFontPadding="false" />
 
 
             <androidx.appcompat.widget.SearchView
@@ -56,6 +73,19 @@
                 app:queryHint="@string/search_hint"
                 app:searchIcon="@drawable/search_icon"
                 tools:ignore="RtlSymmetry" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/home_preview_change_api"
+                style="@style/SmallBlackButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@string/home_source"
+                android:padding="10dp"
+                app:icon="@drawable/ic_baseline_filter_list_24"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp" />
 
             <LinearLayout
                 android:id="@+id/home_head_profile_padding"
@@ -87,6 +117,48 @@
                         tools:src="@drawable/profile_bg_orange" />
                 </androidx.cardview.widget.CardView>
             </LinearLayout>
+
+            <HorizontalScrollView
+                android:id="@+id/kstream_category_filters"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="56dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="12dp"
+                android:requiresFadingEdge="horizontal"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    app:singleLine="true"
+                    app:chipSpacingHorizontal="8dp">
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/NetflixFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="@string/category_movies" />
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/NetflixFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="@string/category_tv_series" />
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/NetflixFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="@string/category_anime" />
+
+                    <com.google.android.material.chip.Chip
+                        style="@style/NetflixFilterChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="@string/category_my_list" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
         </LinearLayout>
 
         <!--
@@ -117,40 +189,46 @@
 
             <TextView
                 android:id="@+id/home_preview_bookmark"
-                android:layout_width="70dp"
-                android:layout_height="wrap_content"
+                android:layout_width="110dp"
+                android:layout_height="44dp"
                 android:layout_gravity="center"
-                android:layout_marginStart="25dp"
-                android:layout_marginEnd="25dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/netflix_info_button"
                 android:gravity="center"
+                android:paddingHorizontal="12dp"
                 android:text="@string/none"
-                android:textColor="?attr/white"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
                 app:drawableTint="?attr/white"
-                app:drawableTopCompat="@drawable/ic_baseline_add_24"
+                app:drawableStartCompat="@drawable/ic_baseline_add_24"
                 app:tint="?attr/white" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/home_preview_play"
                 style="@style/WhiteButton"
-                android:layout_width="wrap_content"
+                android:layout_width="110dp"
+                android:layout_height="44dp"
                 android:layout_gravity="center"
+                android:layout_marginHorizontal="8dp"
                 android:text="@string/home_play"
                 app:icon="@drawable/ic_baseline_play_arrow_24" />
 
             <TextView
                 android:id="@+id/home_preview_info"
-                android:layout_width="70dp"
-                android:layout_height="wrap_content"
+                android:layout_width="110dp"
+                android:layout_height="44dp"
                 android:layout_gravity="center"
-                android:layout_marginStart="25dp"
-                android:layout_marginEnd="25dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/netflix_info_button"
                 android:gravity="center"
+                android:paddingHorizontal="12dp"
                 android:text="@string/home_info"
-                android:textColor="?attr/white"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
                 app:drawableTint="?attr/white"
-                app:drawableTopCompat="@drawable/ic_outline_info_24"
+                app:drawableStartCompat="@drawable/ic_outline_info_24"
                 app:tint="?attr/white" />
 
         </LinearLayout>
