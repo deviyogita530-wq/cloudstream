@@ -50,6 +50,7 @@ import com.lagradost.cloudstream3.ui.search.SearchClickCallback
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.TV
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
+import com.lagradost.cloudstream3.ui.home.HomeFragment.Companion.selectHomepage
 import com.lagradost.cloudstream3.utils.AppContextUtils.html
 import com.lagradost.cloudstream3.utils.AppContextUtils.setDefaultFocus
 import com.lagradost.cloudstream3.utils.DataStoreHelper
@@ -414,7 +415,7 @@ class HomeParentItemAdapterPreview(
                 //homePreviewImage.setImage(item.posterUrl, item.posterHeaders)
 
                 homePreviewChangeApi.setOnClickListener { view ->
-                    view.context.selectHomepage(viewModel.repo?.name) { api ->
+                    view.context.selectHomepage(viewModel.repo?.name) { api: String ->
                         viewModel.loadAndCancel(api, forceReload = true, fromUI = true)
                     }
                 }
